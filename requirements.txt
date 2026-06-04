@@ -1,0 +1,5 @@
+# Bomberman Legendary - Dependencies
+# pygame-ce works better than official pygame on Python 3.13+
+pygame-ce>=2.5.0
+numpy>=1.21.0
+psutil>=5.8.0

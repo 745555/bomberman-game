@@ -1,0 +1,240 @@
+{
+  "version": "1.0",
+  "master_volume": 0.7,
+  "music_volume": 0.4,
+  "sfx_volume": 0.6,
+  "mute": false,
+  "audio_format": {
+    "sample_rate": 48000,
+    "bit_depth": 24,
+    "channels": 2,
+    "buffer_size": 1024
+  },
+  "music": {
+    "enable": true,
+    "fade_in_ms": 1500,
+    "fade_out_ms": 1000,
+    "crossfade_ms": 500,
+    "current_playlist": "game_playlist",
+    "playlists": {
+      "game_playlist": {
+        "shuffle": false,
+        "repeat": true,
+        "tracks": [
+          {"file": "music/menu_music.mp3", "volume": 0.4, "stage": "menu"},
+          {"file": "music/stage_1_music.mp3", "volume": 0.5, "stage": 1},
+          {"file": "music/stage_2_music.mp3", "volume": 0.5, "stage": 2},
+          {"file": "music/stage_3_music.mp3", "volume": 0.5, "stage": 3},
+          {"file": "music/boss_music.mp3", "volume": 0.6, "stage": "boss"},
+          {"file": "music/victory_music.mp3", "volume": 0.7, "stage": "victory"}
+        ]
+      }
+    }
+  },
+  "sound_effects": {
+    "max_instances_per_sound": 5,
+    "enable_3d_audio": true,
+    "doppler_factor": 1.0,
+    "rolloff_factor": 1.0,
+    "effects": {
+      "explosion": {
+        "file": "bomb_explosion.wav",
+        "volume": 0.8,
+        "max_instances": 3,
+        "priority": 10,
+        "category": "combat",
+        "fallback": "explosion_synth"
+      },
+      "explosion_far": {
+        "file": "bomb_explosion.wav",
+        "volume": 0.6,
+        "max_instances": 4,
+        "priority": 8,
+        "category": "combat",
+        "fallback": "explosion_synth"
+      },
+      "place_bomb": {
+        "file": "bomb_lay.wav",
+        "volume": 0.6,
+        "max_instances": 2,
+        "priority": 7,
+        "category": "action"
+      },
+      "move": {
+        "files": ["step_horizontal.wav", "step_vertical.wav"],
+        "volume": 0.4,
+        "max_instances": 1,
+        "priority": 5,
+        "category": "movement",
+        "random_pitch": true,
+        "pitch_range": [0.9, 1.1],
+        "fallback": "footstep_synth"
+      },
+      "box_break": {
+        "file": "sfx/box_break.wav",
+        "volume": 0.7,
+        "max_instances": 3,
+        "priority": 6,
+        "category": "destruction"
+      },
+      "enemy_death": {
+        "files": ["sfx/enemy_death_1.wav", "sfx/enemy_death_2.wav"],
+        "volume": 0.65,
+        "max_instances": 4,
+        "priority": 8,
+        "category": "combat"
+      },
+      "player_death": {
+        "file": "bomberman_killed.wav",
+        "volume": 0.9,
+        "max_instances": 1,
+        "priority": 10,
+        "category": "critical",
+        "fallback": "player_death_synth"
+      },
+      "score": {
+        "file": "sfx/score.wav",
+        "volume": 0.5,
+        "max_instances": 2,
+        "priority": 4,
+        "category": "ui",
+        "fallback": "mario_coin_synth"
+      },
+      "powerup": {
+        "file": "powerup.wav",
+        "volume": 0.7,
+        "max_instances": 2,
+        "priority": 8,
+        "category": "powerup",
+        "fallback": "mario_powerup_synth"
+      },
+      "card_collect": {
+        "file": "powerup.wav",
+        "volume": 0.75,
+        "max_instances": 2,
+        "priority": 7,
+        "category": "collectible",
+        "fallback": "mario_coin_synth"
+      },
+      "shield_active": {
+        "file": "sfx/shield_active.wav",
+        "volume": 0.6,
+        "max_instances": 1,
+        "priority": 7,
+        "category": "powerup"
+      },
+      "speed_boost": {
+        "file": "sfx/speed_boost.wav",
+        "volume": 0.65,
+        "max_instances": 1,
+        "priority": 7,
+        "category": "powerup"
+      },
+      "stage_clear": {
+        "file": "sfx/stage_clear.wav",
+        "volume": 0.8,
+        "max_instances": 1,
+        "priority": 9,
+        "category": "ui"
+      },
+      "game_win": {
+        "file": "sfx/game_win.wav",
+        "volume": 0.9,
+        "max_instances": 1,
+        "priority": 10,
+        "category": "ui"
+      },
+      "game_over": {
+        "file": "sfx/game_over.wav",
+        "volume": 0.85,
+        "max_instances": 1,
+        "priority": 10,
+        "category": "ui",
+        "fallback": "game_over_synth"
+      },
+      "bomb_tick": {
+        "file": "sfx/bomb_tick.wav",
+        "volume": 0.5,
+        "max_instances": 3,
+        "priority": 6,
+        "category": "warning"
+      },
+      "menu_select": {
+        "file": "sfx/menu_select.wav",
+        "volume": 0.5,
+        "max_instances": 1,
+        "priority": 3,
+        "category": "ui"
+      },
+      "menu_hover": {
+        "file": "sfx/menu_hover.wav",
+        "volume": 0.4,
+        "max_instances": 1,
+        "priority": 2,
+        "category": "ui"
+      },
+      "pause": {
+        "file": "pause.wav",
+        "volume": 0.7,
+        "max_instances": 1,
+        "priority": 8,
+        "category": "ui"
+      }
+    }
+  },
+  "synthesized_fallbacks": {
+    "enable": true,
+    "sounds": {
+      "explosion_synth": {
+        "type": "sweep",
+        "duration": 0.6,
+        "volume": 0.85,
+        "parameters": {"frequency_start": 350, "frequency_end": 80}
+      },
+      "beep_synth": {
+        "type": "sine",
+        "duration": 0.2,
+        "volume": 0.5,
+        "parameters": {"frequency": 440}
+      },
+      "footstep_synth": {
+        "type": "sweep",
+        "duration": 0.05,
+        "volume": 0.5,
+        "parameters": {"frequency_start": 600, "frequency_end": 300}
+      },
+      "player_death_synth": {
+        "type": "sweep",
+        "duration": 0.4,
+        "volume": 0.7,
+        "parameters": {"frequency_start": 350, "frequency_end": 80}
+      },
+      "game_over_synth": {
+        "type": "sweep",
+        "duration": 1.2,
+        "volume": 0.8,
+        "parameters": {"frequency_start": 450, "frequency_end": 120}
+      },
+      "mario_powerup_synth": {
+        "type": "arpeggio",
+        "duration": 0.42,
+        "volume": 0.6,
+        "parameters": {
+          "frequencies": [392, 523, 659, 784, 1047, 1318],
+          "note_duration": 0.07,
+          "waveform": "sine"
+        }
+      },
+      "mario_coin_synth": {
+        "type": "arpeggio",
+        "duration": 0.32,
+        "volume": 0.6,
+        "parameters": {
+          "frequencies": [988, 1318],
+          "note_duration": 0.07,
+          "waveform": "sine"
+        }
+      }
+    }
+  }
+}
